@@ -22,4 +22,4 @@ Ouvrir `index.html` dans le navigateur, ou avec l’extension Live Server de VS 
 - `images/` : les photos du café
 
 ## Auteur
-Votre nom
+zaineb

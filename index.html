@@ -1,222 +1,132 @@
 <!DOCTYPE html>
-<html lang="fr" data-bs-theme="dark">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Café du Toit | Sidi Bou Saïd</title>
-<meta name="description" content="Un café sur le toit d’une vieille maison à Sidi Bou Saïd.">
-
-<!-- Bootstrap 5 -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<!-- Polices -->
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-
-<style>
-  :root{--gold:#D6B35E;--bg:#0B1630;--bg2:#101F42;--line:#243659;}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);font-family:'Jost',sans-serif;font-weight:300;font-size:1.05rem;scroll-padding-top:80px}
-  h1,h2,h3,h4,.brand,.price{font-family:'Cormorant Garamond',serif;font-weight:700}
-  section{padding:90px 0}
-  .bg2{background:var(--bg2)}
-  .gold{color:var(--gold)}
-
-  .navbar{background:rgba(11,22,48,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .brand{font-size:1.8rem;color:#fff;text-decoration:none}
-  .btn-gold{background:var(--gold);border-color:var(--gold);color:#1a1405;font-weight:500;border-radius:50rem;padding:.7rem 1.8rem}
-  .btn-gold:hover{background:#e6c675;border-color:#e6c675;color:#1a1405}
-  .btn-line{border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:50rem;padding:.7rem 1.8rem}
-  .btn-line:hover{border-color:var(--gold);color:var(--gold)}
-
-  .hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;
-        background:radial-gradient(circle at 75% 25%,#1f4690 0%,var(--bg) 60%)}
-  .hero h1{font-size:clamp(3.2rem,9vw,6.5rem);line-height:1.02}
-
-  .card-c{background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;height:100%}
-  .card-c img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#162748}
-  .price{color:var(--gold);font-size:1.4rem}
-
-  .nav-pills .nav-link{color:#fff;border:1.5px solid var(--line);border-radius:50rem;margin-right:.5rem;margin-bottom:.5rem}
-  .nav-pills .nav-link.active{background:var(--gold);border-color:var(--gold);color:#1a1405}
-  .item{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
-  .thumb{flex:none;width:58px;height:64px;object-fit:cover;border-radius:29px 29px 6px 6px;background:#162748}
-  .item-n{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.4rem;line-height:1.2}
-
-  .big-n{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:3.2rem;color:var(--gold);line-height:1}
-  .form-control,.form-select{background:#0e1b3a;border-color:var(--line)}
-  footer{border-top:1px solid var(--line);padding:30px 0}
-</style>
+<meta name="description" content="Un café sur le toit d’une vieille maison à Sidi Bou Saïd. Café fraîchement moulu, thé à la menthe et aux pignons, pâtisseries tunisiennes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Bootstrap 5 : grille et utilitaires -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ===== BARRE DE NAVIGATION (Bootstrap navbar) ===== -->
-<nav class="navbar navbar-expand-lg fixed-top">
-  <div class="container">
-    <a class="brand" href="#top">Café du Toit</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-label="Menu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="menuNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-        <li class="nav-item"><a class="nav-link" href="#signature">Nos incontournables</a></li>
-        <li class="nav-item"><a class="nav-link" href="#carte">La carte</a></li>
-        <li class="nav-item"><a class="nav-link" href="#histoire">Notre histoire</a></li>
-        <li class="nav-item"><a class="btn btn-gold btn-sm" href="#reserver">Réserver</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
-<!-- ===== ACCUEIL ===== -->
-<header class="hero" id="top">
-  <div class="container">
-    <p class="gold fw-medium mb-3">Sidi Bou Saïd, depuis 2012</p>
-    <h1>Un café,<br>et la mer en face.</h1>
-    <p class="lead mt-4 mb-4" style="max-width:40ch">Un café sur le toit d’une vieille maison. Nous torréfions nos grains chaque semaine et préparons nos pâtisseries à la main, chaque matin.</p>
-    <div class="d-flex flex-wrap gap-3">
-      <a class="btn btn-gold" href="#reserver">Réserver une table</a>
-      <a class="btn btn-line" href="#carte">Voir la carte</a>
-    </div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">Café du Toit</a>
+    <nav aria-label="Navigation principale">
+      <a href="#signature">Nos incontournables</a>
+      <a href="#menu">La carte</a>
+      <a href="#story">Notre histoire</a>
+      <a href="#reserve">Nous trouver</a>
+    </nav>
+    <a class="btn btn-sm mag" href="#reserve">Réserver</a>
   </div>
 </header>
 
-<!-- ===== NOS INCONTOURNABLES (grille Bootstrap : 3 colonnes) ===== -->
+<main id="top">
+
+<section class="hero">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wrap hero-body">
+    <p class="kicker">Sidi Bou Saïd, depuis 2012</p>
+    <h1><span class="split">Un café,</span><span class="split">et la mer en face.</span></h1>
+    <p class="lead rv">Un café sur le toit d’une vieille maison. Nous torréfions nos grains chaque semaine et préparons nos pâtisseries à la main, chaque matin.</p>
+    <div class="actions rv d-flex flex-wrap gap-3">
+      <a class="btn mag" href="#reserve">Réserver une table</a>
+      <a class="btn btn-ghost mag" href="#menu">Voir la carte</a>
+    </div>
+  </div>
+  <span class="scroll" aria-hidden="true"></span>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div>
+    <span>Café arabe</span><span>Thé à la menthe</span><span>Bambalouni</span><span>Makroud</span><span>Mlaoui au miel</span><span>Citronnade</span>
+    <span>Café arabe</span><span>Thé à la menthe</span><span>Bambalouni</span><span>Makroud</span><span>Mlaoui au miel</span><span>Citronnade</span>
+  </div>
+</div>
+
 <section id="signature">
-  <div class="container">
-    <h2 class="display-5">Nos incontournables</h2>
-    <p class="text-secondary mb-5">Trois choses pour lesquelles on revient.</p>
-    <div class="row g-4">
-      <div class="col-12 col-md-4">
-        <article class="card-c">
-          <img src="images/the-menthe.jpg" alt="Thé à la menthe et aux pignons">
-          <div class="p-4">
-            <h3>Thé à la menthe et aux pignons</h3>
-            <p class="text-secondary">Servi dans le petit verre, bien chaud et parfumé, avec des pignons au fond.</p>
-            <span class="price">3,500 DT</span>
-          </div>
-        </article>
-      </div>
-      <div class="col-12 col-md-4">
-        <article class="card-c">
-          <img src="images/bambalouni.jpg" alt="Bambalouni">
-          <div class="p-4">
-            <h3>Le bambalouni du matin</h3>
-            <p class="text-secondary">Frit à la minute, saupoudré de sucre et de miel. Il n’en reste plus après 10 h.</p>
-            <span class="price">2,500 DT</span>
-          </div>
-        </article>
-      </div>
-      <div class="col-12 col-md-4">
-        <article class="card-c">
-          <img src="images/cafe-arabe.jpg" alt="Café arabe">
-          <div class="p-4">
-            <h3>Café arabe à la fleur d’oranger</h3>
-            <p class="text-secondary">Grains torréfiés ici, moulus à la demande, avec quelques gouttes d’eau de fleur d’oranger.</p>
-            <span class="price">2,500 DT</span>
-          </div>
-        </article>
-      </div>
-    </div>
+  <div class="wrap">
+    <h2 class="split">Nos incontournables</h2>
+    <p class="sub rv">Trois choses pour lesquelles on revient. Faites glisser pour les découvrir.</p>
+  </div>
+  <div class="track">
+    <article class="panel rv">
+      <div class="plate"><img src="images/the-menthe.jpg" alt="Thé à la menthe et aux pignons" onerror="this.remove()"></div>
+      <h3>Thé à la menthe et aux pignons</h3>
+      <p>Servi dans le petit verre, bien chaud et parfumé, avec des pignons au fond.</p>
+      <span class="price">3,500 DT</span>
+    </article>
+    <article class="panel rv">
+      <div class="plate"><img src="images/bambalouni.jpg" alt="Bambalouni" onerror="this.remove()"></div>
+      <h3>Le bambalouni du matin</h3>
+      <p>Frit à la minute, saupoudré de sucre et de miel. Il n’en reste plus après 10 h.</p>
+      <span class="price">2,500 DT</span>
+    </article>
+    <article class="panel rv">
+      <div class="plate"><img src="images/cafe-arabe.jpg" alt="Café arabe" onerror="this.remove()"></div>
+      <h3>Café arabe à la fleur d’oranger</h3>
+      <p>Grains torréfiés ici, moulus à la demande, avec quelques gouttes d’eau de fleur d’oranger.</p>
+      <span class="price">2,500 DT</span>
+    </article>
   </div>
 </section>
 
-<!-- ===== LA CARTE (onglets Bootstrap, sans JavaScript à écrire) ===== -->
-<section id="carte" class="bg2">
-  <div class="container">
-    <h2 class="display-5">La carte</h2>
-    <p class="text-secondary mb-4">Prix en dinars tunisiens (DT).</p>
-
-    <ul class="nav nav-pills mb-4" role="tablist">
-      <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#t1" type="button" role="tab">Cafés et thés</button></li>
-      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#t2" type="button" role="tab">Pâtisseries</button></li>
-      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#t3" type="button" role="tab">Petit-déjeuner</button></li>
-    </ul>
-
-    <div class="tab-content">
-
-      <div class="tab-pane fade show active" id="t1" role="tabpanel">
-        <div class="row column-gap-5">
-          <div class="col-md-5 flex-grow-1"><div class="item"><img class="thumb" src="images/cafe-arabe.jpg" alt=""><div class="flex-grow-1"><div class="item-n">Café arabe</div><small class="text-secondary">Moulu à la demande, à la fleur d’oranger</small></div><span class="price">2,500 DT</span></div></div>
-          <div class="col-md-5 flex-grow-1"><div class="item"><img class="thumb" src="images/the-menthe.jpg" alt=""><div class="flex-grow-1"><div class="item-n">Thé à la menthe</div><small class="text-secondary">Servi dans le petit verre, avec des pignons</small></div><span class="price">3,500 DT</span></div></div>
-          <div class="col-md-5 flex-grow-1"><div class="item"><img class="thumb" src="images/citronnade.jpg" alt=""><div class="flex-grow-1"><div class="item-n">Citronnade à la menthe</div><small class="text-secondary">Pressée à la minute</small></div><span class="price">4,000 DT</span></div></div>
-          <div class="col-md-5 flex-grow-1"><div class="item"><span class="thumb"></span><div class="flex-grow-1"><div class="item-n">Cappuccino</div><small class="text-secondary">Double espresso et lait mousseux</small></div><span class="price">4,500 DT</span></div></div>
-        </div>
-      </div>
-
-      <div class="tab-pane fade" id="t2" role="tabpanel">
-        <div class="row column-gap-5">
-          <div class="col-md-5 flex-grow-1"><div class="item"><img class="thumb" src="images/bambalouni.jpg" alt=""><div class="flex-grow-1"><div class="item-n">Bambalouni</div><small class="text-secondary">Beignet tunisien frit, sucre et miel</small></div><span class="price">2,500 DT</span></div></div>
-          <div class="col-md-5 flex-grow-1"><div class="item"><img class="thumb" src="images/makroud.jpg" alt=""><div class="flex-grow-1"><div class="item-n">Makroud</div><small class="text-secondary">Semoule et dattes, frit et glacé au miel</small></div><span class="price">2,000 DT</span></div></div>
-          <div class="col-md-5 flex-grow-1"><div class="item"><span class="thumb"></span><div class="flex-grow-1"><div class="item-n">Cheesecake</div><small class="text-secondary">Coulis de fruits rouges</small></div><span class="price">7,000 DT</span></div></div>
-          <div class="col-md-5 flex-grow-1"><div class="item"><span class="thumb"></span><div class="flex-grow-1"><div class="item-n">Salade de fruits</div><small class="text-secondary">De saison, à la fleur d’oranger</small></div><span class="price">6,000 DT</span></div></div>
-        </div>
-      </div>
-
-      <div class="tab-pane fade" id="t3" role="tabpanel">
-        <div class="row column-gap-5">
-          <div class="col-md-5 flex-grow-1"><div class="item"><img class="thumb" src="images/mlaoui.jpg" alt=""><div class="flex-grow-1"><div class="item-n">Mlaoui au miel</div><small class="text-secondary">Chaud, servi avec beurre et miel</small></div><span class="price">4,500 DT</span></div></div>
-          <div class="col-md-5 flex-grow-1"><div class="item"><img class="thumb" src="images/croissant.jpg" alt=""><div class="flex-grow-1"><div class="item-n">Croissant au fromage</div><small class="text-secondary">Fromage fondu et thym</small></div><span class="price">5,000 DT</span></div></div>
-          <div class="col-md-5 flex-grow-1"><div class="item"><span class="thumb"></span><div class="flex-grow-1"><div class="item-n">Lablabi</div><small class="text-secondary">Soupe de pois chiches, cumin et pain</small></div><span class="price">6,000 DT</span></div></div>
-          <div class="col-md-5 flex-grow-1"><div class="item"><span class="thumb"></span><div class="flex-grow-1"><div class="item-n">Œufs à la tomate</div><small class="text-secondary">Petite chakchouka avec du pain</small></div><span class="price">8,000 DT</span></div></div>
-        </div>
-      </div>
-
-    </div>
+<section id="menu">
+  <div class="wrap">
+    <h2 class="split">La carte</h2>
+    <p class="sub rv">Prix en dinars tunisiens (DT).</p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Rubriques de la carte"></div>
+    <ul class="list" id="list"></ul>
   </div>
 </section>
 
-<!-- ===== HISTOIRE ===== -->
-<section id="histoire">
-  <div class="container">
+<section id="story">
+  <div class="wrap">
     <div class="row g-5 align-items-start">
-      <div class="col-lg-6">
-        <h2 class="display-3">Ici, le café ne se presse pas.</h2>
+      <div class="col-12 col-lg-6">
+        <p class="big split">Ici, le café ne se presse pas.</p>
       </div>
-      <div class="col-lg-6">
+      <div class="col-12 col-lg-6 rv">
         <p>Nous avons ouvert le toit pour vous offrir un endroit où s’asseoir et oublier l’heure. Nous torréfions les grains chaque semaine, nous faisons les pâtisseries à la main, et le thé arrive dans son petit verre, comme on l’aime.</p>
         <p>Venez seul avec un livre, ou entre amis. La table qui vous plaît est toujours là.</p>
-        <div class="row text-start mt-4">
-          <div class="col-4"><div class="big-n">12</div><small class="text-secondary">ans d’accueil</small></div>
-          <div class="col-4"><div class="big-n">40</div><small class="text-secondary">places sur le toit</small></div>
-          <div class="col-4"><div class="big-n">7</div><small class="text-secondary">variétés de grains</small></div>
+        <div class="row g-4 mt-2 facts">
+          <div class="col-4"><div class="fn" data-n="12">12</div><small>ans d’accueil</small></div>
+          <div class="col-4"><div class="fn" data-n="40">40</div><small>places sur le toit</small></div>
+          <div class="col-4"><div class="fn" data-n="7">7</div><small>variétés de grains</small></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== RÉSERVATION ===== -->
-<section id="reserver" class="bg2">
-  <div class="container">
+<section id="reserve">
+  <div class="wrap">
     <div class="row g-5">
-      <div class="col-lg-6">
-        <h2 class="display-5">Réservez votre table</h2>
-        <p class="text-secondary">Remplissez le formulaire : votre message arrive directement sur WhatsApp.</p>
-        <ul class="list-unstyled mt-4">
-          <li class="mb-3"><b class="gold d-block">Horaires</b>Tous les jours, de 8 h à 23 h</li>
-          <li class="mb-3"><b class="gold d-block">Adresse</b>Rue Habib Thameur, Sidi Bou Saïd, Tunisie</li>
-          <li><b class="gold d-block">Téléphone</b><a class="text-decoration-none text-light" href="tel:+21670000000">+216 70 000 000</a></li>
+      <div class="col-12 col-lg-6">
+        <h2 class="split">Réservez votre table</h2>
+        <p class="sub rv">Remplissez le formulaire : votre message arrive directement sur WhatsApp.</p>
+        <ul class="info rv">
+          <li><b>Horaires</b>Tous les jours, de 8 h à 23 h</li>
+          <li><b>Adresse</b>Rue Habib Thameur, Sidi Bou Saïd, Tunisie</li>
+          <li><b>Téléphone</b><a href="tel:+21670000000">+216 70 000 000</a></li>
         </ul>
       </div>
-      <div class="col-lg-6">
-        <form id="form" class="row g-3 p-4 rounded-3" style="background:var(--bg);border:1px solid var(--line)">
-          <div class="col-12">
-            <label class="form-label" for="nom">Nom</label>
-            <input class="form-control" id="nom" required>
-          </div>
-          <div class="col-6">
-            <label class="form-label" for="date">Date</label>
-            <input class="form-control" type="date" id="date" required>
-          </div>
-          <div class="col-6">
-            <label class="form-label" for="heure">Heure</label>
-            <input class="form-control" type="time" id="heure" value="18:00" required>
-          </div>
-          <div class="col-12">
-            <label class="form-label" for="pers">Nombre de personnes</label>
-            <select class="form-select" id="pers"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Plus de 6</option></select>
-          </div>
-          <div class="col-12">
-            <button class="btn btn-gold w-100" type="submit">Envoyer sur WhatsApp</button>
+      <div class="col-12 col-lg-6">
+        <form id="form" class="form rv">
+          <div class="row g-3">
+            <div class="col-12"><label>Nom<input name="name" required autocomplete="name"></label></div>
+            <div class="col-6"><label>Date<input type="date" name="date" id="date" required></label></div>
+            <div class="col-6"><label>Heure<input type="time" name="time" value="18:00" required></label></div>
+            <div class="col-12"><label>Nombre de personnes
+              <select name="guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Plus de 6</option></select>
+            </label></div>
+            <div class="col-12"><button class="btn mag w-100" type="submit">Envoyer sur WhatsApp</button></div>
           </div>
         </form>
       </div>
@@ -224,28 +134,10 @@
   </div>
 </section>
 
-<footer class="text-center text-secondary small">
-  © <span id="annee"></span> Café du Toit, Sidi Bou Saïd, Tunisie
-</footer>
+</main>
 
-<!-- Bootstrap JS (menu mobile + onglets) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  // Remplacez par votre numéro WhatsApp (sans + et sans espaces)
-  var WHATSAPP = "21670000000";
+<footer><div class="wrap">© <span id="y"></span> Café du Toit, Sidi Bou Saïd, Tunisie</div></footer>
 
-  document.getElementById("annee").textContent = new Date().getFullYear();
-  document.getElementById("date").min = new Date().toISOString().split("T")[0];
-
-  document.getElementById("form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var msg = "Bonjour, je souhaite réserver une table au Café du Toit.\n" +
-      "Nom : " + document.getElementById("nom").value + "\n" +
-      "Date : " + document.getElementById("date").value + "\n" +
-      "Heure : " + document.getElementById("heure").value + "\n" +
-      "Personnes : " + document.getElementById("pers").value;
-    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
-  });
-</script>
+<script src="script.js"></script>
 </body>
 </html>
